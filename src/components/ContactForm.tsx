@@ -81,7 +81,7 @@ export function ContactForm() {
         />
       )}
       {errors[name] && (
-        <p id={`contact-${name}-error`} className="mt-1.5 text-sm text-red-400">
+        <p id={`contact-${name}-error`} className="mt-1.5 text-sm text-danger">
           {errors[name]}
         </p>
       )}
@@ -108,8 +108,8 @@ export function ContactForm() {
       </button>
 
       <p role="status" aria-live="polite" className="min-h-6 text-sm">
-        {status.kind === "success" && <span className="text-emerald-300">{status.message}</span>}
-        {status.kind === "error" && <span className="text-red-400">{status.message}</span>}
+        {status.kind === "success" && <span className="text-success">{status.message}</span>}
+        {status.kind === "error" && <span className="text-danger">{status.message}</span>}
       </p>
     </form>
   );
@@ -117,6 +117,6 @@ export function ContactForm() {
 
 function inputClass(invalid: boolean) {
   return `mt-2 block w-full rounded-lg border bg-bg px-3.5 py-2.5 text-base text-fg outline-none transition-colors placeholder:text-muted/60 focus:border-accent ${
-    invalid ? "border-red-400/70" : "border-line"
+    invalid ? "border-danger/70" : "border-line"
   }`;
 }

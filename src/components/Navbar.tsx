@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { HiBars3, HiXMark } from "react-icons/hi2";
+import { ThemeToggle } from "./ThemeToggle";
 
 const items = [
   { id: "about", label: "About" },
@@ -63,16 +64,19 @@ export function Navbar() {
           ))}
         </ul>
 
-        <button
-          type="button"
-          className="flex size-11 items-center justify-center rounded-lg text-fg md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <HiXMark className="size-6" /> : <HiBars3 className="size-6" />}
-        </button>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="flex size-11 items-center justify-center rounded-lg text-fg md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <HiXMark className="size-6" /> : <HiBars3 className="size-6" />}
+          </button>
+        </div>
       </nav>
 
       {open && (

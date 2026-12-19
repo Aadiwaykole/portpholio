@@ -10,12 +10,33 @@
   --color-muted: #a0a0ab;
   --color-accent: #f5b83d;
   --color-accent-fg: #1a1203;
+  --color-success: #6ee7b7;
+  --color-danger: #f87171;
+  --color-shadow: rgb(0 0 0 / 0.4);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
+/* Light theme: same layout, lighter colours. Turned on by the theme button
+   (it sets data-theme="light" on <html>). Darker accent keeps text readable on white. */
+html[data-theme="light"] {
+  --color-bg: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f1f4;
+  --color-line: #e2e2e7;
+  --color-fg: #17171c;
+  --color-muted: #55555f;
+  --color-accent: #b45309;
+  --color-accent-fg: #ffffff;
+  --color-success: #047857;
+  --color-danger: #c62828;
+  --color-shadow: rgb(15 15 30 / 0.12);
+  color-scheme: light;
+}
+
 html {
+  color-scheme: dark; /* dark scrollbars and form controls in dark mode */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem; /* keeps section titles visible under the sticky navbar */
 }
@@ -23,6 +44,7 @@ html {
 body {
   background: var(--color-bg);
   color: var(--color-fg);
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
 }
 

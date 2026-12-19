@@ -46,7 +46,7 @@ export function Hero({ resumeUrl }: { resumeUrl: string | null }) {
             width={413}
             height={393}
             priority
-            className="size-36 rounded-2xl border border-line object-cover shadow-2xl shadow-black/40 sm:size-56"
+            className="size-36 rounded-2xl border border-line object-cover shadow-2xl shadow-shadow sm:size-56"
           />
         </div>
       </div>

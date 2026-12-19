@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 
 function StatusBadge({ status }: { status: Project["status"] }) {
   return status === "completed" ? (
-    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+    <span className="rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success">
       Completed
     </span>
   ) : (
@@ -20,7 +20,7 @@ function StatusBadge({ status }: { status: Project["status"] }) {
 function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
   return (
     <article
-      className={`group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-muted/40 hover:shadow-2xl hover:shadow-black/40 ${
+      className={`group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-muted/40 hover:shadow-2xl hover:shadow-shadow ${
         featured ? "lg:grid lg:grid-cols-[1.1fr_1fr]" : ""
       }`}
     >
