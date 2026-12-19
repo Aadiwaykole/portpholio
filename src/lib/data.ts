@@ -74,6 +74,7 @@ export type Project = {
   demo?: string; // add only when a real deployed URL exists
   images?: { src: string; alt: string; width: number; height: number }[]; // real screenshots only
   note?: string; // short extra line, e.g. testing or current progress
+  freelance?: boolean; // real client work: shows a "Freelance · Client project" badge
 };
 
 export const projects: Project[] = [
@@ -107,6 +108,23 @@ export const projects: Project[] = [
       },
     ],
     note: "98 automated tests (77 backend, 21 frontend).",
+  },
+  {
+    name: "YashaCAM CCTV Services: Business Website",
+    tagline: "Multi-page website for a CCTV installation company in Pune.",
+    status: "completed",
+    freelance: true,
+    problem:
+      "A local security business needed a professional online presence where customers can browse its services and products and request a quotation.",
+    features: [
+      "Multi-page site: home, a services overview with 9 dedicated service pages, product catalogue, solutions by property type, projects gallery, about, contact and privacy pages",
+      "Quotation form that prepares a WhatsApp enquiry to the business",
+      "Hero photo slideshow, project photo gallery, and a dark / light theme",
+      "Responsive design for mobile and desktop",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Render"],
+    github: "https://github.com/Aadiwaykole/YashaCam_service",
+    demo: "https://yashacam-service.onrender.com/",
   },
   {
     name: "DevBuild",

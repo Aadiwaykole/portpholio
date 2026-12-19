@@ -44,6 +44,11 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
       <div className="flex flex-col p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
           {featured && <span className="font-mono text-xs uppercase tracking-wider text-accent">Featured</span>}
+          {project.freelance && (
+            <span className="rounded-full border border-accent/40 bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-fg">
+              Freelance · Client project
+            </span>
+          )}
           <StatusBadge status={project.status} />
         </div>
         <h3 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{project.name}</h3>
@@ -100,7 +105,7 @@ export function Projects() {
       </Reveal>
       <ul className="mt-6 grid gap-6 lg:grid-cols-2">
         {rest.map((project) => (
-          <li key={project.name} className={project.name === "DevBuild" ? "lg:col-span-2" : ""}>
+          <li key={project.name} className={project.status === "completed" ? "lg:col-span-2" : ""}>
             <Reveal className="h-full">
               <ProjectCard project={project} featured={false} />
             </Reveal>
