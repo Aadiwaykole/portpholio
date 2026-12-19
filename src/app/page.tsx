@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
+import { Dsa } from "@/components/Dsa";
 import { Education } from "@/components/Education";
 import { Profiles } from "@/components/Profiles";
 import { Resume } from "@/components/Resume";
@@ -29,6 +30,7 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
+        <Dsa />
         <Education />
         <Profiles />
         <Resume resumeUrl={resumeUrl} />

@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 /** Shows View / Download buttons only when public/resume.pdf exists. */
 export function Resume({ resumeUrl }: { resumeUrl: string | null }) {
   return (
-    <Section id="resume" eyebrow="06 / Resume" title="Resume">
+    <Section id="resume" eyebrow="07 / Resume" title="Resume">
       <Reveal className="flex max-w-3xl flex-col gap-6 rounded-xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
           <HiOutlineDocumentText className="size-6" aria-hidden />

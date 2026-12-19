@@ -11,7 +11,7 @@ const captions: Record<string, string> = {
 
 export function Profiles() {
   return (
-    <Section id="profiles" eyebrow="05 / Profiles" title="Coding profiles">
+    <Section id="profiles" eyebrow="06 / Profiles" title="Coding profiles">
       <ul className="grid gap-4 sm:grid-cols-3">
         {socials.map(({ name, href, Icon }) => (
           <li key={name}>

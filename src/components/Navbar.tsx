@@ -8,6 +8,7 @@ const items = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "dsa", label: "DSA" },
   { id: "education", label: "Education" },
   { id: "profiles", label: "Profiles" },
   { id: "resume", label: "Resume" },
@@ -54,7 +55,7 @@ export function Navbar() {
           Aditya Waykole<span className="text-accent">.</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {items.map(({ id, label }) => (
             <li key={id}>
               <a href={`#${id}`} className={linkClass(id)} aria-current={active === id ? "true" : undefined}>
@@ -68,7 +69,7 @@ export function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            className="flex size-11 items-center justify-center rounded-lg text-fg md:hidden"
+            className="flex size-11 items-center justify-center rounded-lg text-fg lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -80,7 +81,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul id="mobile-menu" className="border-t border-line px-5 pb-4 pt-2 md:hidden">
+        <ul id="mobile-menu" className="border-t border-line px-5 pb-4 pt-2 lg:hidden">
           {items.map(({ id, label }) => (
             <li key={id}>
               <a href={`#${id}`} onClick={() => setOpen(false)} className={`block ${linkClass(id)} py-3 text-base`}>

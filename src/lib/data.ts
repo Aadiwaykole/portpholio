@@ -155,9 +155,80 @@ export const projects: Project[] = [
   },
 ];
 
-export const education = {
-  college: "PES Modern College of Engineering, Pune",
-  degree: "Bachelor of Engineering (B.E.)",
-  branch: "Artificial Intelligence and Machine Learning",
-  status: "Final year",
+export type EducationEntry = {
+  level: string; // short label shown above the title
+  title: string;
+  field?: string;
+  institution: string;
+  place: string;
+  badge: { label: string; kind: "status" | "score" }; // "Final year" or a percentage
+};
+
+// Newest first. Years are left out on purpose.
+export const education: EducationEntry[] = [
+  {
+    level: "Undergraduate",
+    title: "Bachelor of Engineering (B.E.)",
+    field: "Artificial Intelligence and Machine Learning",
+    institution: "PES Modern College of Engineering",
+    place: "Pune, Maharashtra",
+    badge: { label: "Final year", kind: "status" },
+  },
+  {
+    level: "Class 12",
+    title: "Higher Secondary Certificate (HSC)",
+    institution: "Shivaji College",
+    place: "Hingoli, Maharashtra",
+    badge: { label: "83.67%", kind: "score" },
+  },
+  {
+    level: "Class 10",
+    title: "Secondary School Certificate (SSC)",
+    institution: "Sant Shivram Maharaj Madhyamik Vidyalay",
+    place: "Bhandara, Maharashtra",
+    badge: { label: "82.83%", kind: "score" },
+  },
+];
+
+// Data Structures & Algorithms. Everything here comes from the public repositories linked below.
+// Each featured problem names the technique the committed solution actually uses.
+const dsaRepo = "https://github.com/Aadiwaykole/DS-Algo";
+
+export const dsa = {
+  intro:
+    "I practise data structures and algorithms in C++ and commit my solutions to GitHub. I focus on recognising patterns, starting from a working solution and then improving its time and space complexity.",
+  repos: [
+    {
+      name: "DS-Algo",
+      description: "50+ LeetCode problems solved in C++, synced to GitHub as I solve them.",
+      href: dsaRepo,
+    },
+    {
+      name: "DSA",
+      description: "Day-by-day course practice: sorting, binary search, prefix sums, 2D arrays, strings, recursion and STL.",
+      href: "https://github.com/Aadiwaykole/DSA",
+    },
+  ],
+  topics: [
+    "Arrays & Hashing",
+    "Two Pointers",
+    "Sliding Window",
+    "Binary Search",
+    "Prefix Sum",
+    "Sorting",
+    "Linked Lists",
+    "Strings",
+    "Matrices",
+    "Recursion",
+    "Greedy",
+    "C++ STL",
+  ],
+  problems: [
+    { name: "Longest Substring Without Repeating Characters", technique: "Sliding window + last-seen index", folder: "3-longest-substring-without-repeating-characters" },
+    { name: "Max Consecutive Ones III", technique: "Variable-size sliding window", folder: "1046-max-consecutive-ones-iii" },
+    { name: "Koko Eating Bananas", technique: "Binary search on the answer", folder: "907-koko-eating-bananas" },
+    { name: "Product of Array Except Self", technique: "Prefix & suffix products, O(1) extra space", folder: "238-product-of-array-except-self" },
+    { name: "Sort Colors", technique: "Dutch national flag (three pointers)", folder: "75-sort-colors" },
+    { name: "Find the Duplicate Number", technique: "Floyd's cycle detection (slow / fast pointers)", folder: "287-find-the-duplicate-number" },
+  ].map((p) => ({ ...p, href: `${dsaRepo}/tree/main/${p.folder}` })),
 };

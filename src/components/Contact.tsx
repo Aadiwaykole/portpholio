@@ -13,7 +13,7 @@ export function Contact() {
   ];
 
   return (
-    <Section id="contact" eyebrow="07 / Contact" title="Get in touch">
+    <Section id="contact" eyebrow="08 / Contact" title="Get in touch">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <p className="max-w-md text-muted">
