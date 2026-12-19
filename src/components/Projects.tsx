@@ -1,0 +1,112 @@
+import Image from "next/image";
+import { FaGithub } from "react-icons/fa6";
+import { HiArrowTopRightOnSquare, HiCheck } from "react-icons/hi2";
+import { projects, type Project } from "@/lib/data";
+import { ButtonLink, Section, Tag } from "./ui";
+import { Reveal } from "./Reveal";
+
+function StatusBadge({ status }: { status: Project["status"] }) {
+  return status === "completed" ? (
+    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+      Completed
+    </span>
+  ) : (
+    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+      In progress
+    </span>
+  );
+}
+
+function ProjectCard({ project, featured }: { project: Project; featured: boolean }) {
+  return (
+    <article
+      className={`group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-muted/40 hover:shadow-2xl hover:shadow-black/40 ${
+        featured ? "lg:grid lg:grid-cols-[1.1fr_1fr]" : ""
+      }`}
+    >
+      {project.images && project.images.length > 0 && (
+        <div className="flex flex-col gap-4 border-b border-line bg-surface-2 p-4 sm:p-6 lg:border-b-0 lg:border-r">
+          {project.images.map((image) => (
+            <div key={image.src} className="overflow-hidden rounded-lg border border-line">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="flex flex-col p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-3">
+          {featured && <span className="font-mono text-xs uppercase tracking-wider text-accent">Featured</span>}
+          <StatusBadge status={project.status} />
+        </div>
+        <h3 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{project.name}</h3>
+        <p className="mt-1 text-muted">{project.tagline}</p>
+
+        <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-fg/80">Problem</h4>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{project.problem}</p>
+
+        <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-fg/80">
+          {project.status === "completed" ? "Key features" : "Scope"}
+        </h4>
+        <ul className="mt-3 space-y-2">
+          {project.features.map((feature) => (
+            <li key={feature} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+              <HiCheck className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+              {feature}
+            </li>
+          ))}
+        </ul>
+
+        {project.note && <p className="mt-5 text-sm text-fg/80">{project.note}</p>}
+
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
+          {project.tech.map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </ul>
+
+        {(project.github || project.demo) && (
+          <div className="mt-auto flex flex-wrap gap-3 pt-7">
+            {project.github && (
+              <ButtonLink href={project.github} external aria-label={`${project.name} source code on GitHub (opens in a new tab)`}>
+                <FaGithub className="size-4" aria-hidden /> Source code
+              </ButtonLink>
+            )}
+            {project.demo && (
+              <ButtonLink href={project.demo} external variant="primary" aria-label={`${project.name} live demo (opens in a new tab)`}>
+                <HiArrowTopRightOnSquare className="size-4" aria-hidden /> Live demo
+              </ButtonLink>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function Projects() {
+  const [featured, ...rest] = projects;
+  return (
+    <Section id="projects" eyebrow="03 / Projects" title="Featured projects">
+      <Reveal>
+        <ProjectCard project={featured} featured />
+      </Reveal>
+      <ul className="mt-6 grid gap-6 lg:grid-cols-2">
+        {rest.map((project) => (
+          <li key={project.name} className={project.name === "DevBuild" ? "lg:col-span-2" : ""}>
+            <Reveal className="h-full">
+              <ProjectCard project={project} featured={false} />
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

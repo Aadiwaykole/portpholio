@@ -115,3 +115,91 @@ body{
     
 
 }
+
+/* main content */
+
+/* navigation  */
+
+.navigation{
+    padding: 30px 40px ;
+    border-bottom:2px solid #3a3a3a;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+
+}
+
+
+nav{
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+  
+}
+
+
+nav a {
+    text-decoration: none;
+    color: #a0a0a0;
+    font-weight: 500;
+    transition: color 0.4s ease;
+
+    
+}
+
+.active, nav a:hover{
+    color: #ffbf00;
+}
+
+
+/*about me */
+
+.heading{
+    color: #e0e0e0;
+    font-size:2rem;
+    margin-bottom:15
+}
+
+.line{
+    width: 70px;
+    height: 5px;
+    background-color:#ffbf00;
+    margin-top: 2px;
+    margin-bottom: 15px;
+    ;
+
+}
+
+.content{
+    text-align: justify;
+    
+    color: #a0a0a0;
+}
+
+#about{
+    margin-bottom: 40px;
+}
+
+/*skills section */
+
+.grid-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fix, minmax(120, 1fr));
+    gap: 40px;
+}
+
+.item{
+    padding:20px;
+    border-radius: 1px;
+    border: 2px solid#3a3a3a;
+    background-color: #1e1e1e;
+    text-align: center;
+    margin-top: 20px;
+    transition : transform 0.3s ease, box-shadow 0.3s ease;
+}
+.item img{
+    height: 48px;
+    width: 48px;
+    filter: invert(75%) sepia(50%) saturate(1000%) hue-rotate(350deg) brightness(110%) contrast(101%);
+    margin-bottom: 15px;
+    
+}
