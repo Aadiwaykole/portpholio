@@ -21,13 +21,19 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
   return (
     <article
       className={`group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-muted/40 hover:shadow-2xl hover:shadow-shadow ${
-        featured ? "lg:grid lg:grid-cols-[1.1fr_1fr]" : ""
+        project.images?.length ? "lg:grid lg:grid-cols-[1.1fr_1fr]" : ""
       }`}
     >
       {project.images && project.images.length > 0 && (
-        <div className="flex flex-col gap-4 border-b border-line bg-surface-2 p-4 sm:p-6 lg:border-b-0 lg:border-r">
-          {project.images.map((image) => (
-            <div key={image.src} className="overflow-hidden rounded-lg border border-line">
+        // 1–2 screenshots: stacked full width. 3 or more: first one large, the rest side by side.
+        <div className="grid grid-cols-2 content-start gap-4 border-b border-line bg-surface-2 p-4 sm:p-6 lg:border-b-0 lg:border-r">
+          {project.images.map((image, i) => (
+            <div
+              key={image.src}
+              className={`overflow-hidden rounded-lg border border-line ${
+                project.images!.length < 3 || i === 0 ? "col-span-2" : ""
+              }`}
+            >
               <Image
                 src={image.src}
                 alt={image.alt}

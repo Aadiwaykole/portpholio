@@ -125,6 +125,26 @@ export const projects: Project[] = [
     tech: ["HTML", "CSS", "JavaScript", "Render"],
     github: "https://github.com/Aadiwaykole/YashaCam_service",
     demo: "https://yashacam-service.onrender.com/",
+    images: [
+      {
+        src: "/projects/yashacam-home.webp",
+        alt: "YashaCAM homepage with a full-width CCTV camera photo and the headline 'Industrial security. Reliable surveillance. Every day.'",
+        width: 1848,
+        height: 953,
+      },
+      {
+        src: "/projects/yashacam-services.webp",
+        alt: "YashaCAM services section with photo cards for CCTV installation, video door phones and home automation",
+        width: 1843,
+        height: 955,
+      },
+      {
+        src: "/projects/yashacam-reviews.webp",
+        alt: "YashaCAM projects page showing customer reviews from Google",
+        width: 1846,
+        height: 896,
+      },
+    ],
   },
   {
     name: "DevBuild",
