@@ -40,8 +40,5 @@ export function ThemeToggle() {
   );
 }
 
-/**
- * Runs in <head> before the page is drawn, so there is no flash of the wrong theme.
- * Uses the saved choice, otherwise the visitor's device setting (dark is the default).
- */
-export const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();`;
+// Start with the paper palette unless the visitor has chosen dark mode.
+export const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
