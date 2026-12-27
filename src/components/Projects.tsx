@@ -1,9 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa6";
 import { HiArrowTopRightOnSquare, HiCheck } from "react-icons/hi2";
 import { projects, type Project } from "@/lib/data";
 import { ButtonLink, Section, Tag } from "./ui";
-import { Reveal } from "./Reveal";
 
 function StatusBadge({ status }: { status: Project["status"] }) {
   return status === "completed" ? (
@@ -60,6 +62,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
         <h3 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">{project.name}</h3>
         <p className="mt-1 text-muted">{project.tagline}</p>
 
+        <details className="mt-5"><summary className="cursor-pointer text-sm font-medium text-accent">Project details</summary>
         <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-fg/80">Problem</h4>
         <p className="mt-2 text-sm leading-relaxed text-muted">{project.problem}</p>
 
@@ -77,6 +80,7 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
 
         {project.note && <p className="mt-5 text-sm text-fg/80">{project.note}</p>}
 
+        </details>
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
           {project.tech.map((t) => (
             <Tag key={t}>{t}</Tag>
@@ -103,18 +107,25 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
 }
 
 export function Projects() {
-  const [featured, ...rest] = projects;
+  const [filter, setFilter] = useState("All");
+  const visible = projects.filter(project =>
+    filter === "All" || project.status === (filter === "Completed" ? "completed" : "in-progress")
+  );
   return (
-    <Section id="projects" eyebrow="03 / Projects" title="Featured projects">
-      <Reveal>
-        <ProjectCard project={featured} featured />
-      </Reveal>
-      <ul className="mt-6 grid gap-6 lg:grid-cols-2">
-        {rest.map((project) => (
+    <Section id="projects" eyebrow="01 / Projects" title="Selected work">
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+        {["All", "Completed", "In progress"].map(label => (
+          <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
+            className="cursor-pointer rounded-full border border-line px-4 py-2.5 text-sm hover:border-accent aria-pressed:bg-accent aria-pressed:text-accent-fg">
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" aria-live="polite">{visible.length} projects</p>
+      <ul className="grid gap-6 lg:grid-cols-2">
+        {visible.map(project => (
           <li key={project.name} className={project.status === "completed" ? "lg:col-span-2" : ""}>
-            <Reveal className="h-full">
-              <ProjectCard project={project} featured={false} />
-            </Reveal>
+            <ProjectCard project={project} featured={project === projects[0]} />
           </li>
         ))}
       </ul>

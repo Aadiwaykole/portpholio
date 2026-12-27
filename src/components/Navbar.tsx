@@ -5,9 +5,9 @@ import { HiBars3, HiXMark } from "react-icons/hi2";
 import { ThemeToggle } from "./ThemeToggle";
 
 const items = [
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "dsa", label: "DSA" },
   { id: "education", label: "Education" },
   { id: "profiles", label: "Profiles" },
@@ -52,7 +52,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line bg-bg/80 backdrop-blur-md">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#top" className="text-sm font-semibold tracking-tight">
-          Aditya Waykole<span className="text-accent">.</span>
+          <span className="font-mono text-accent">&lt;/&gt;</span> Aditya Waykole<span className="text-accent">.</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">

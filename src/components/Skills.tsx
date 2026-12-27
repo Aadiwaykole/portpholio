@@ -15,7 +15,7 @@ const icons: Record<SkillGroup["icon"], IconType> = {
 
 export function Skills() {
   return (
-    <Section id="skills" eyebrow="02 / Skills" title="Technical skills">
+    <Section id="skills" eyebrow="03 / Skills" title="Technical skills">
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group) => {
           const Icon = icons[group.icon];

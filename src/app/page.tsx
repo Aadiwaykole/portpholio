@@ -27,9 +27,9 @@ export default function Home() {
       <Navbar />
       <main id="main">
         <Hero resumeUrl={resumeUrl} />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <Dsa />
         <Education />
         <Profiles />
